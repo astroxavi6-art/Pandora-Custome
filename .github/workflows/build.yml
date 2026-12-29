@@ -1,3 +1,4 @@
+
 name: build
 on:
   pull_request:
@@ -16,15 +17,12 @@ jobs:
           - os_name: Linux-x86_64
             os: ubuntu-latest
             target: x86_64-unknown-linux-gnu
-            binext: ""
           - os_name: Windows-x86_64
             os: windows-latest
             target: x86_64-pc-windows-msvc
-            binext: .exe
           - os_name: MacOS-arm64
             os: macos-latest
             target: aarch64-apple-darwin
-            binext: ""
 
     runs-on: ${{ matrix.platform.os }}
     steps:
@@ -49,3 +47,11 @@ jobs:
 
       - name: Run build command
         run: cargo build --release --frozen --target ${{ matrix.platform.target }}
+
+      - name: Upload Windows EXE
+        uses: actions/upload-artifact@v4
+        if: matrix.platform.os == 'windows-latest'
+        with:
+          name: Pandora-Windows
+          path: target/x86_64-pc-windows-msvc/release/pandora_launcher.exe
+          if-no-files-found: error
