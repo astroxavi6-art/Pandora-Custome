@@ -706,13 +706,13 @@ impl Render for LauncherUI {
                                 let name = name.clone();
                                 move |window, cx| Tooltip::new(name.clone()).build(window, cx)
                             })
-                            .on_click(cx.listener(move |launcher, _, window, cx| {
-                                launcher.switch_page(
-                                    PageType::InstancePage { name: name.clone() },
-                                    &[PageType::Instances],
-                                    window,
-                                    cx,
-                                );
+                            .on_click({
+                                    let data = self.data.clone();
+                                    move |_, window, cx| {
+                                        let build = crate::modals::accounts::build_accounts_sheet(&data, window, cx);
+                                        window.open_sheet_at(gpui_component::Placement::Left, cx, build);
+                                    }
+                                });
                             })),
                     );
                 }
