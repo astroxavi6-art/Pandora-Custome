@@ -2595,7 +2595,14 @@ impl LaunchContext {
             ArgumentExpansionKey::VersionType => OsStr::new("release").into(),
             ArgumentExpansionKey::QuickPlayPath => OsStr::new("quickPlay/log.json").into(),
             ArgumentExpansionKey::UserProperties => OsStr::new("{}").into(),
-            ArgumentExpansionKey::UserType => OsStr::new("msa").into(),
+            ArgumentExpansionKey::UserType => {
+                OsStr::new(if self.login_info.access_token.is_some() {
+                    "msa"
+                } else {
+                    "legacy"
+                })
+                .into()
+            },
             ArgumentExpansionKey::ResolutionWidth => {
                 OsString::from(format!("{}", self.rule_context.custom_resolution.unwrap().0)).into()
             },
